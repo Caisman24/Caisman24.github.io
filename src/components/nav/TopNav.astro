@@ -1,0 +1,82 @@
+---
+import {
+  FolderIcon as FolderOutlineIcon,
+  UserIcon as UserOutlineIcon,
+} from "@heroicons/react/24/outline";
+import {
+  FolderIcon as FolderSolidIcon,
+  UserIcon as UserSolidIcon,
+} from "@heroicons/react/24/solid";
+import ThemeToggle from "./ThemeToggle";
+
+interface Props {
+  activePath?: string;
+}
+
+const rawPath = Astro.props.activePath ?? Astro.url.pathname;
+const currentPath = rawPath.replace(/\/+$/, "") || "/";
+
+const navItems = [
+  {
+    href: "/",
+    label: "My Work",
+    isActive: currentPath === "/",
+    icon: "folder",
+  },
+  {
+    href: "/about",
+    label: "About Me",
+    isActive: currentPath === "/about",
+    icon: "user",
+  },
+] as const;
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-6 z-40">
+  <div class="mx-auto grid w-full max-w-3xl grid-cols-3 items-center px-6">
+    <div aria-hidden="true"></div>
+
+    <nav
+      aria-label="Primary navigation"
+      class="pointer-events-auto inline-flex items-center gap-1 justify-self-center rounded-full bg-neutral-100 p-1 dark:bg-surface-subtle dark:ring-1 dark:ring-border"
+    >
+      {navItems.map((item) => {
+        const Icon =
+          item.icon === "folder"
+            ? item.isActive
+              ? FolderSolidIcon
+              : FolderOutlineIcon
+            : item.isActive
+              ? UserSolidIcon
+              : UserOutlineIcon;
+
+        return (
+          <a
+            href={item.href}
+            aria-label={item.label}
+            title={item.label}
+            aria-current={item.isActive ? "page" : undefined}
+            class:list={[
+              "group relative inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              item.isActive
+                ? "bg-white text-neutral-900 shadow-sm dark:bg-surface-elevated dark:text-text"
+                : "text-neutral-500 hover:text-neutral-900 dark:text-text-muted dark:hover:text-text",
+            ]}
+          >
+            <Icon aria-hidden="true" className="h-4 w-4" />
+            <span
+              role="tooltip"
+              class="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-xs font-medium text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-surface-elevated dark:text-text dark:ring-1 dark:ring-border"
+            >
+              {item.label}
+            </span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="justify-self-end">
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

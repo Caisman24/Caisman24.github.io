@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/footer/Footer.astro';
 import TopNav from '../components/nav/TopNav.astro';
 import '../styles/global.css';
@@ -22,12 +23,27 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <link rel="icon" type="image/jpeg" href={`${base}favicon.jpg`} />
     <link rel="apple-touch-icon" sizes="180x180" href={`${base}favicon.jpg`} />
     <title>{title}</title>
+    <ClientRouter />
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
-        document.documentElement.classList.toggle('dark', isDark);
+        const applyTheme = (doc) => {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          doc.documentElement.classList.toggle('dark', isDark);
+        };
+
+        applyTheme(document);
+
+        if (!window.__themeTransitionBound) {
+          window.__themeTransitionBound = true;
+          document.addEventListener('astro:before-swap', (event) => {
+            applyTheme(event.newDocument);
+          });
+          document.addEventListener('astro:after-swap', () => {
+            applyTheme(document);
+          });
+        }
       })();
     </script>
   </head>

@@ -6,7 +6,13 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<ResolvedTheme>('light');
 
   useEffect(() => {
-    setTheme(resolveTheme());
+    const syncTheme = () => setTheme(resolveTheme());
+    syncTheme();
+
+    document.addEventListener('astro:after-swap', syncTheme);
+    return () => {
+      document.removeEventListener('astro:after-swap', syncTheme);
+    };
   }, []);
 
   const handleToggle = () => {

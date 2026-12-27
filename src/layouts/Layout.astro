@@ -5,9 +5,10 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  containerClass?: string;
 }
 
-const { title = 'Caius Suciu' } = Astro.props;
+const { title = 'Caius Suciu', containerClass = 'max-w-3xl' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
@@ -32,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </head>
   <body class="flex min-h-screen flex-col">
     <TopNav />
-    <main class="mx-auto w-full max-w-3xl flex-1 px-6 pt-28 pb-16 md:pt-[198px]">
+    <main class:list={['mx-auto w-full flex-1 px-6 pt-28 pb-16 md:pt-[198px]', containerClass]}>
       <slot />
     </main>
     <Footer />

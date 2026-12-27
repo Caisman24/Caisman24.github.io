@@ -1,6 +1,49 @@
 ---
+import { getImage } from "astro:assets";
 import PhotoGallery from "../components/about/PhotoGallery";
+import {
+  GALLERY_PHOTO_SOURCES,
+  type GalleryPhoto,
+} from "../components/about/photos";
 import Layout from "../layouts/Layout.astro";
+
+const galleryPhotos: GalleryPhoto[] = await Promise.all(
+  GALLERY_PHOTO_SOURCES.map(async (item) => {
+    const [thumb, lightbox] = await Promise.all([
+      getImage({
+        src: item.image,
+        width: 800,
+        format: "webp",
+        quality: 80,
+      }),
+      getImage({
+        src: item.image,
+        width: 1400,
+        format: "webp",
+        quality: 85,
+      }),
+    ]);
+
+    return {
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      alt: item.alt,
+      angle: item.angle,
+      restingY: item.restingY,
+      thumb: {
+        src: thumb.src,
+        width: Number(thumb.attributes.width ?? item.image.width),
+        height: Number(thumb.attributes.height ?? item.image.height),
+      },
+      lightbox: {
+        src: lightbox.src,
+        width: Number(lightbox.attributes.width ?? item.image.width),
+        height: Number(lightbox.attributes.height ?? item.image.height),
+      },
+    };
+  }),
+);
 ---
 
 <Layout title="Caius Suciu - Software Engineer" containerClass="max-w-4xl">
@@ -16,7 +59,7 @@ import Layout from "../layouts/Layout.astro";
     </div>
 
     <div class="mx-auto max-w-4xl">
-      <PhotoGallery client:visible />
+      <PhotoGallery client:visible photos={galleryPhotos} />
     </div>
 
     <div class="mx-auto mt-6 max-w-lg space-y-5 text-base leading-relaxed text-neutral-500 dark:text-neutral-400">

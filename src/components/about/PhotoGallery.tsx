@@ -5,7 +5,7 @@ import {
   motion,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { GALLERY_PHOTOS, type GalleryPhoto } from "./photos";
+import type { GalleryPhoto } from "./photos";
 
 const SPRING_TRANSITION = {
   type: "spring" as const,
@@ -24,7 +24,7 @@ export interface CardAnimationTarget {
 export function getCardAnimation(
   index: number,
   activeIndex: number | null,
-  photo: GalleryPhoto,
+  photo: Pick<GalleryPhoto, "angle" | "restingY">,
   isDesktop: boolean,
 ): CardAnimationTarget {
   if (!isDesktop) {
@@ -72,14 +72,10 @@ export function getCardAnimation(
 }
 
 interface PhotoGalleryProps {
-  baseUrl?: string;
-  photos?: readonly GalleryPhoto[];
+  photos: readonly GalleryPhoto[];
 }
 
-export default function PhotoGallery({
-  baseUrl = import.meta.env.BASE_URL,
-  photos = GALLERY_PHOTOS,
-}: PhotoGalleryProps) {
+export default function PhotoGallery({ photos }: PhotoGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isDesktop, setIsDesktop] = useState<boolean>(true);
@@ -135,7 +131,6 @@ export default function PhotoGallery({
     }
   };
 
-  const normalizedBase = baseUrl.replace(/\/?$/, "/");
   const selectedPhoto = selectedIndex !== null ? photos[selectedIndex] : null;
 
   return (
@@ -162,11 +157,11 @@ export default function PhotoGallery({
               photo,
               isDesktop,
             );
-            const cardLayoutId = `gallery-card-${photo.file}`;
+            const cardLayoutId = `gallery-card-${photo.id}`;
 
             return (
               <motion.figure
-                key={photo.file}
+                key={photo.id}
                 data-active={isActive ? "true" : "false"}
                 initial={false}
                 animate={{
@@ -210,9 +205,11 @@ export default function PhotoGallery({
                     >
                       <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-900">
                         <img
-                          src={`${normalizedBase}${photo.file}`}
+                          src={photo.thumb.src}
+                          width={photo.thumb.width}
+                          height={photo.thumb.height}
                           alt={photo.alt}
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           draggable={false}
                           className="h-full w-full object-cover select-none"
@@ -266,7 +263,7 @@ export default function PhotoGallery({
           >
             <div className="flex max-w-md flex-col items-center">
               <motion.div
-                layoutId={`gallery-card-${selectedPhoto.file}`}
+                layoutId={`gallery-card-${selectedPhoto.id}`}
                 transition={SPRING_TRANSITION}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -276,8 +273,11 @@ export default function PhotoGallery({
               >
                 <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-900">
                   <img
-                    src={`${normalizedBase}${selectedPhoto.file}`}
+                    src={selectedPhoto.lightbox.src}
+                    width={selectedPhoto.lightbox.width}
+                    height={selectedPhoto.lightbox.height}
                     alt={selectedPhoto.alt}
+                    decoding="async"
                     draggable={false}
                     className="h-full w-full object-cover select-none"
                   />

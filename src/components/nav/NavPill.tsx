@@ -42,11 +42,14 @@ export function buildRouteHref(
   route: string,
   baseUrl: string = import.meta.env.BASE_URL,
 ): string {
-  const basePrefix = baseUrl.replace(/\/?$/, "/");
-  if (route === "/") {
-    return basePrefix;
+  const cleanBase = baseUrl.replace(/\/+$/, "");
+  const cleanRoute = route.replace(/\/+$/, "") || "/";
+
+  if (cleanRoute === "/") {
+    return cleanBase || "/";
   }
-  return `${basePrefix}${route.replace(/^\/+/, "")}`;
+
+  return `${cleanBase}/${cleanRoute.replace(/^\/+/, "")}`;
 }
 
 interface NavPillProps {

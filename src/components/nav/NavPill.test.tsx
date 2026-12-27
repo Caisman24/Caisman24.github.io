@@ -12,10 +12,12 @@ describe("NavPill", () => {
     expect(normalizeRoutePath("/portfolio/about/", "/portfolio")).toBe("/about");
   });
 
-  it("builds link hrefs respecting BASE_URL", () => {
+  it("builds link hrefs respecting BASE_URL without trailing slashes", () => {
     expect(buildRouteHref("/", "/")).toBe("/");
     expect(buildRouteHref("/about", "/")).toBe("/about");
-    expect(buildRouteHref("/", "/portfolio")).toBe("/portfolio/");
+    expect(buildRouteHref("/about/", "/")).toBe("/about");
+    expect(buildRouteHref("/", "/portfolio")).toBe("/portfolio");
+    expect(buildRouteHref("/", "/portfolio/")).toBe("/portfolio");
     expect(buildRouteHref("/about", "/portfolio/")).toBe("/portfolio/about");
   });
 

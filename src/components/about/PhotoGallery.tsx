@@ -145,7 +145,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
               setActiveIndex(null);
             }
           }}
-          className="-mx-6 flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-6 py-8 no-scrollbar md:mx-0 md:snap-none md:justify-center md:gap-2.5 md:overflow-visible md:px-0 md:pt-10 md:pb-14 lg:gap-3"
+          className="-mx-6 flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-6 py-4 no-scrollbar md:mx-0 md:snap-none md:justify-center md:gap-2.5 md:overflow-visible md:px-0 md:pt-4 md:pb-14 lg:gap-3"
         >
           {photos.map((photo, index) => {
             const isSelected = selectedIndex === index;

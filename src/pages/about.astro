@@ -47,50 +47,66 @@ const galleryPhotos: GalleryPhoto[] = await Promise.all(
 ---
 
 <Layout title="Caius Suciu - Software Engineer" containerClass="max-w-5xl">
-  <section id="about">
-    <div class="mx-auto mb-6 max-w-xl sm:mb-8">
+  <section id="about" class="mt-6 sm:mt-8 lg:mt-0">
+    <div class="mx-auto max-w-xl">
       <h1 class="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl dark:text-text">
         Hi, I'm Caius
       </h1>
       <p class="mt-3 text-pretty text-lg leading-relaxed text-neutral-500 dark:text-neutral-400">
-        I'm a software engineer based in Romania, building web applications where every detail is
-        intentional.
+        I'm a software engineer based in Romania, building web applications
+        where every detail is intentional.
       </p>
     </div>
 
-    <div class="mx-auto max-w-5xl">
+    <div class="mx-auto mt-12 max-w-5xl sm:mt-14">
       <PhotoGallery client:visible photos={galleryPhotos} />
     </div>
 
     <div class="mx-auto mt-6 max-w-xl space-y-5 text-base leading-relaxed text-neutral-500 sm:text-[17px] dark:text-neutral-400">
       <p>
         Outside of coding, I keep things simple:{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">basketball</strong>,
-        going to the{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">gym</strong>, and
-        playing{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">video games</strong>.
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          basketball
+        </strong>
+        , going to the{" "}
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          gym
+        </strong>
+        , and playing{" "}
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          video games
+        </strong>
+        .
       </p>
 
       <p>
         I like taking photos too. I shoot with a{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">Canon 6D Mark II</strong>,
-        an{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">Olympus AF-10 Super</strong>,
-        and a{" "}
-        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">Minolta SRT-101</strong>.
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          Canon 6D Mark II
+        </strong>
+        , an{" "}
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          Olympus AF-10 Super
+        </strong>
+        , and a{" "}
+        <strong class="font-semibold text-neutral-900 dark:text-neutral-100">
+          Minolta SRT-101
+        </strong>
+        .
       </p>
 
       <p>
-        On the gaming side, I also build custom UI packs for World of Warcraft Classic — here is a
-        snapshot of my{" "}
+        On the gaming side, I also build custom UI packs for World of Warcraft
+        Classic — here is a snapshot of my{" "}
         <a
           href="https://uipacks.wago.io/pack/cais-ui-1440p"
           target="_blank"
           rel="noopener noreferrer"
           class="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-neutral-100 dark:decoration-neutral-700 dark:hover:decoration-neutral-100"
-          >1440p pack</a
-        >.
+        >
+          1440p pack
+        </a>
+        .
       </p>
     </div>
   </section>

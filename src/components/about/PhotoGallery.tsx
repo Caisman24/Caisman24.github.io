@@ -172,7 +172,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                 }}
                 transition={SPRING_TRANSITION}
                 style={{ zIndex: target.zIndex }}
-                className="relative w-48 shrink-0 snap-center sm:w-52 md:w-[136px] lg:w-40"
+                className="relative w-48 shrink-0 snap-center sm:w-52 md:w-[140px] lg:w-[178px]"
               >
                 <button
                   ref={(el) => {

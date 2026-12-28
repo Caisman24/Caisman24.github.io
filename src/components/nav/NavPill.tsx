@@ -20,12 +20,14 @@ const NAV_ITEMS = [
   { route: "/about", label: "About Me", icon: "user" },
 ] as const;
 
+export type NavRoute = "/" | "/about";
+
 export function normalizeRoutePath(
   pathname: string,
   baseUrl: string = import.meta.env.BASE_URL,
-): string {
+): NavRoute {
   const cleanBase = baseUrl.replace(/\/+$/, "");
-  let path = pathname || "/";
+  let path = (pathname || "/").split(/[?#]/)[0] ?? "/";
 
   if (cleanBase && cleanBase !== "/") {
     if (path === cleanBase) {
@@ -35,7 +37,20 @@ export function normalizeRoutePath(
     }
   }
 
-  return path.replace(/\/+$/, "") || "/";
+  path = path
+    .replace(/\/+$/, "")
+    .replace(/\.html$/i, "")
+    .replace(/\/+$/, "");
+
+  if (path === "/about" || path.startsWith("/about/")) {
+    return "/about";
+  }
+
+  if (path === "" || path === "/" || path === "/index") {
+    return "/";
+  }
+
+  return "/";
 }
 
 export function buildRouteHref(
@@ -61,7 +76,7 @@ export default function NavPill({
   initialPath = "/",
   baseUrl = import.meta.env.BASE_URL,
 }: NavPillProps) {
-  const [activeRoute, setActiveRoute] = useState<string>(() =>
+  const [activeRoute, setActiveRoute] = useState<NavRoute>(() =>
     normalizeRoutePath(initialPath, baseUrl),
   );
 
@@ -69,6 +84,8 @@ export default function NavPill({
     const syncFromLocation = () => {
       setActiveRoute(normalizeRoutePath(window.location.pathname, baseUrl));
     };
+
+    syncFromLocation();
 
     document.addEventListener("astro:after-swap", syncFromLocation);
     document.addEventListener("astro:page-load", syncFromLocation);
